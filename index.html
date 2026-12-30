@@ -82,7 +82,7 @@ function recalcSums(){
 function renderCards(){
   var totalRet = 100 * (D.equity / D.bank - 1);
   document.getElementById('cards').innerHTML = [
-    card("组合净值(纸面)", D.equity>=D.bank?"up":"dn", fmt(D.equity) + " U", "虚拟银行 100 U 起始 · " + pct(totalRet)),
+    card("组合净值(纸面)", D.equity>=D.bank?"up":"dn", fmt(D.equity) + " U", "虚拟银行 " + fmt(D.bank) + " U 起始 · " + pct(totalRet)),
     card("现金 / 已投入", "", fmt(D.cash) + " / " + fmt(D.invested) + " U", D.pos.length + " 个持仓(上限 8)"),
     card("持仓市值", D.mtmSum>=D.invested?"up":"dn", fmt(D.mtmSum) + " U", "按实时市场价估值"),
     card("已结算 胜/负", "", D.wins + " / " + D.losses, "首笔结算:9-18 16:00 UTC"),
